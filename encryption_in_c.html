@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Encryption and Decryption in C</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+
+        p {
+            font-size: 16px;
+        }
+
+        pre {
+            background-color: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            overflow-x: auto;
+            border-radius: 5px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Learn Encryption & Decryption Using C</h1>
+
+<p>
+This website explains different types of encryption and decryption algorithms
+with complete C programs.
+</p>
+
+<div class="box">
+<h2>1. Caesar Cipher</h2>
+
+<p>
+Caesar Cipher shifts each character of the message by a fixed number.
+</p>
+
+<h3>C Program (Encryption & Decryption)</h3>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+void encrypt(char text[], int shift) {
+    for(int i = 0; text[i] != '\0'; i++) {
+        text[i] = text[i] + shift;
+    }
+}
+
+void decrypt(char text[], int shift) {
+    for(int i = 0; text[i] != '\0'; i++) {
+        text[i] = text[i] - shift;
+    }
+}
+
+int main() {
+    char text[100];
+    int shift;
+
+    printf("Enter text: ");
+    gets(text);
+
+    printf("Enter shift value: ");
+    scanf("%d", &shift);
+
+    encrypt(text, shift);
+    printf("Encrypted text: %s\n", text);
+
+    decrypt(text, shift);
+    printf("Decrypted text: %s\n", text);
+
+    return 0;
+}
+</pre>
+</div>
+
+<div class="box">
+<h2>2. XOR Cipher</h2>
+
+<p>
+XOR encryption uses a key character. The same operation encrypts and decrypts.
+</p>
+
+<h3>C Program</h3>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char text[100];
+    char key;
+
+    printf("Enter text: ");
+    gets(text);
+
+    printf("Enter key character: ");
+    scanf("%c", &key);
+
+    for(int i = 0; text[i] != '\0'; i++) {
+        text[i] = text[i] ^ key;
+    }
+
+    printf("Result: %s\n", text);
+
+    return 0;
+}
+</pre>
+</div>
+
+<div class="box">
+<h2>3. Simple Substitution Cipher</h2>
+
+<p>
+Each character is replaced by another character using a fixed formula.
+</p>
+
+<h3>C Program</h3>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char text[100];
+
+    printf("Enter text: ");
+    gets(text);
+
+    for(int i = 0; text[i] != '\0'; i++) {
+        if(text[i] >= 'a' && text[i] <= 'z')
+            text[i] = (text[i] - 'a' + 3) % 26 + 'a';
+    }
+
+    printf("Encrypted text: %s\n", text);
+
+    return 0;
+}
+</pre>
+</div>
+
+<div class="box">
+<h2>How to Run These Programs</h2>
+
+<pre>
+gcc program.c -o program
+./program
+</pre>
+</div>
+
+<p>
+<b>Note:</b> C programs cannot run in the browser.
+Copy the code and run it using a C compiler.
+</p>
+
+</body>
+</html>
